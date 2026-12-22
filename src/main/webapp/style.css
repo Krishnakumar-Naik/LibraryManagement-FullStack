@@ -1,0 +1,36 @@
+@charset "UTF-8";
+.container{
+	width: 350px;
+    height: 370px;
+    padding-top: 30px;
+    position: relative;
+    left: 500px;
+    top: 94px;
+    padding-left: 64px;
+    font-size: 17px;
+}
+#btn{
+	height: 24px;
+    width: 90px;
+    background-color: blue;
+    color: white;
+    border-radius: 5px;
+    position: relative;
+    top: 17px;
+    left: 99px;
+    font-family: cursive;
+	
+}
+input{
+	width:253px;
+	margin:2px;
+	margin-bottom: 7px;
+}
+fieldset{
+	    padding: 26px;
+    border-width: 5px;
+}
+
+#navigation-text{
+	position: relative; top: 12px;left: 90px;font-size: 13px;
+}
