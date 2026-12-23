@@ -19,9 +19,18 @@
 <%BookDao bd = new BookDaoImp(); %>
 <%MemberDao md = new MemberDaoImp(); %>
 <%IssueDao id = new IssueDaoImp(); %>
-<%Admin a = null; %>
-<%if(session.getAttribute("admin")!=null){ %>
-	<% a = (Admin)session.getAttribute("admin");%>
+
+
+<%=session.getId() %>
+<%Admin a = null;
+if(session.getAttribute("admin")!=null){ %>
+	<% a = (Admin)session.getAttribute("admin");
+	
+	out.println("Session ID: " + session.getId());
+	out.println("<br>Is New Session: " + session.isNew());
+	out.println("<br>Admin Exists: " + (a != null));
+	out.println("<br>Request URI: " + request.getRequestURI());
+	%>
 <%} %>
 
 <center><h1>Hello, <%=a.getName()%></h1></center>
