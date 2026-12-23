@@ -27,7 +27,7 @@ public class Login extends HttpServlet{
 		Admin a=ad.getAdmin(email, pass);
 		HttpSession session=req.getSession(true);
 		if(a!=null) {
-			RequestDispatcher rd=req.getRequestDispatcher("login.jsp");
+			RequestDispatcher rd=req.getRequestDispatcher("dashboard.jsp");
 			req.setAttribute("success", "Login Successful");
 			session.setAttribute("admin", a);
 			rd.forward(req, resp);
