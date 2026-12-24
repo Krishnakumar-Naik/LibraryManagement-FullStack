@@ -15,35 +15,30 @@
 <title>Insert title here</title>
 </head>
 <body>
+<%=session.getId()%>
 <%Book b = new Book(); %>
 <%BookDao bd = new BookDaoImp(); %>
 <%MemberDao md = new MemberDaoImp(); %>
 <%IssueDao id = new IssueDaoImp(); %>
-
-
-<%=session.getId() %>
-<%Admin a = null;
-if(session.getAttribute("admin")!=null){ %>
-	<% a = (Admin)session.getAttribute("admin");
-	
-	out.println("Session ID: " + session.getId());
-	out.println("<br>Is New Session: " + session.isNew());
-	out.println("<br>Admin Exists: " + (a != null));
-	out.println("<br>Request URI: " + request.getRequestURI());
-	%>
+<%Admin a = null; %>
+<%if(request.getAttribute("success")!=null){ %>
+<%=request.getAttribute("success") %>
 <%} %>
+<%if(session.getAttribute("admin")!=null){ 
+	a = (Admin)session.getAttribute("admin");
+	} %>
 
 <center><h1>Hello, <%=a.getName()%></h1></center>
 <a href="viewprofile.jsp">View Profile</a>
 <div id = "book-card">
 	<p>Total Books: <%=bd.getTotalBookCount() %>
 	<p>Total Available Copies: <%=bd.getTotalAvailableCopies() %><br>
-	<a href="bookmanage.jsp">Book</a>
+	<a href="bookmanage">Book</a>
 </div>
 
 <div id = "member-card">
 	<p>Total members: <%=md.getTotalMemberCount() %><br>
-	<a href="membermanage.jsp">Member</a>
+	<a href="membermanage">Member</a>
 </div>
 
 <div id = "issue-card">
@@ -51,12 +46,12 @@ if(session.getAttribute("admin")!=null){ %>
 	<p>Total Returns: <%=id.getTotalReturnCount() %><br>
 	<p>Currently Issued: <%=id.getCurrentlyIssueCount() %><br>
 	<p>Overdue Issues: <%=id.getTotalDueCount() %><br>
-	<a href="issuemanage.jsp">Issue & Return</a>
+	<a href="issuemanage">Issue & Return</a>
 </div>
 
 
 <div id="explore-card">
-	<a href="explore.jsp">Explore Category</a>
+	<a href="explore">Explore Category</a>
 </div>
 
 
