@@ -38,7 +38,7 @@
 
 <div id = "member-card">
 	<p>Total members: <%=md.getTotalMemberCount() %><br>
-	<a href="membermanage.jsp">Member</a>
+	<a href="membermanage">Member</a>
 </div>
 
 <div id = "issue-card">
@@ -46,7 +46,7 @@
 	<p>Total Returns: <%=id.getTotalReturnCount() %><br>
 	<p>Currently Issued: <%=id.getCurrentlyIssueCount() %><br>
 	<p>Overdue Issues: <%=id.getTotalDueCount() %><br>
-	<a href="issuemanage.jsp">Issue & Return</a>
+	<a href="issuemanage">Issue & Return</a>
 </div>
 
 
