@@ -25,10 +25,10 @@ public class UpdateAction extends HttpServlet{
 		if(b!=null) {
 			HttpSession BookSession=req.getSession(true);
 			BookSession.setAttribute("Book", b);
-			resp.sendRedirect("update.jsp");
+			resp.sendRedirect("bookmanage");
 			
 		}else {
-			RequestDispatcher rd = req.getRequestDispatcher("bookmanage.jsp");
+			RequestDispatcher rd = req.getRequestDispatcher("bookmanage");
 			req.setAttribute("fail", "No books found");
 			rd.forward(req, resp);
 			

@@ -30,13 +30,16 @@ public class UpdateBook extends HttpServlet{
 			b.setAvailableCopies(Integer.parseInt(req.getParameter("Acop")));
 			
 			if(bd.updateBook(b)) {
+				BookSession.removeAttribute("Book");
 				resp.sendRedirect("bookmanage");
-				BookSession.invalidate();
+				
 			}else {
-				RequestDispatcher rd = req.getRequestDispatcher("update.jsp");
+				RequestDispatcher rd = req.getRequestDispatcher("bookmanage");
 				req.setAttribute("fail", "Failed to Update");
 				rd.forward(req, resp);
 			}
+		}else {
+			resp.sendRedirect("bookmanage");
 		}
 	}
 }

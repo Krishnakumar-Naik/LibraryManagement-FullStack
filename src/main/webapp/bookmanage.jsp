@@ -37,9 +37,18 @@
             <p>Explore, organize and maintain your library collection.</p>
         </div>
 
-        <a href="addbook.jsp" class="add-btn">
+        <div class="header-actions">
+
+        
+
+        <button type="button" class="add-btn" id="openAddModal">
             + Add New Book
+        </button>
+        <a href="dashboard.jsp" class="back-btn">
+            ← Dashboard
         </a>
+
+    </div>
 
     </div>
 
@@ -214,6 +223,209 @@
 
 </div>
 
+
+<!-- ---------------------------------------------------------------------------------------------------------------------------------------------------- -->
+
+<div class="modal-overlay" id="addBookModal">
+
+    <div class="modal-card">
+
+        <div class="modal-header">
+
+            <div>
+                <h2>Add New Book</h2>
+                <p>Enter the details to add a book to your collection.</p>
+            </div>
+
+            <button type="button" class="close-modal" id="closeAddModal">
+                &times;
+            </button>
+
+        </div>
+
+        <% if(request.getAttribute("fail") != null) { %>
+
+            <div class="message fail">
+                <%= request.getAttribute("fail") %>
+            </div>
+
+        <% } %>
+
+        <form action="addbook" method="post" id="addBookForm">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Book Title</label>
+                    <input type="text"
+                           name="name"
+                           placeholder="Enter book title"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label>Author Name</label>
+                    <input type="text"
+                           name="author"
+                           placeholder="Enter author name"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label>Category</label>
+                    <input type="text"
+                           name="category"
+                           placeholder="Enter category"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label>ISBN</label>
+                    <input type="text"
+                           name="isbn"
+                           placeholder="Enter book ISBN"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label>Total Copies</label>
+                    <input type="number"
+                           name="totalcopies"
+                           id="totalCopies"
+                           placeholder="Enter total copies"
+                           min="1"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label>Available Copies</label>
+                    <input type="number"
+                           name="availablecopies"
+                           id="availableCopies"
+                           placeholder="Enter available copies"
+                           min="0"
+                           required>
+                </div>
+
+            </div>
+
+            <div class="modal-actions">
+
+                <button type="button"
+                        class="cancel-btn"
+                        id="cancelAddModal">
+                    Cancel
+                </button>
+
+                <button type="submit" class="submit-btn">
+                    + Add Book
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- ---------------------------------------------------------------------------------------------------------------------------------------------------- -->
+
+<%
+Book updateBook = (Book) session.getAttribute("Book");
+%>
+
+<% if(updateBook != null) { %>
+
+<div class="modal-overlay" id="updateBookModal">
+
+    <div class="modal-card">
+
+        <div class="modal-header">
+
+            <div>
+                <h2>Update Book</h2>
+                <p>Modify the details of your selected book.</p>
+            </div>
+
+                   
+                   <a href="cancelupdate" class="close-modal" id="closeUpdateModal">&times;</a>
+
+        </div>
+
+        <% if(request.getAttribute("Fail") != null) { %>
+            <div class="message fail">
+                <%= request.getAttribute("Fail") %>
+            </div>
+        <% } %>
+
+        <form action="updatebook" method="post" id="updateBookForm">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Book Title</label>
+                    <input type="text" name="title"
+                           value="<%= updateBook.getTitle() %>" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Author Name</label>
+                    <input type="text" name="Author"
+                           value="<%= updateBook.getAuthor() %>" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Category</label>
+                    <input type="text" name="Cat"
+                           value="<%= updateBook.getCategory() %>" required>
+                </div>
+
+                <div class="form-group">
+                    <label>ISBN</label>
+                    <input type="text" name="Isbn"
+                           value="<%= updateBook.getIsbn() %>" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Total Copies</label>
+                    <input type="number" name="Tcop"
+                           id="updateTotalCopies"
+                           value="<%= updateBook.getTotalCopies() %>"
+                           min="1" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Available Copies</label>
+                    <input type="number" name="Acop"
+                           id="updateAvailableCopies"
+                           value="<%= updateBook.getAvailableCopies() %>"
+                           min="0" required>
+                </div>
+
+            </div>
+
+            <div class="modal-actions">
+
+               
+                <a href="cancelupdate" class="cancel-btn" id="cancelUpdateModal">Cancel</a>
+
+                <button type="submit" class="submit-btn">
+                    Save Changes
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<% } %>
+
+
+
 <script>
 
 const rows = Array.from(
@@ -279,6 +491,108 @@ nextBtn.addEventListener("click", function() {
 if(rows.length > 0) {
     displayPage();
 }
+
+/*---------------------------------------------------------------------------------------------------------------------------------------------------- */
+
+const addModal = document.getElementById("addBookModal");
+
+const openModalBtn = document.getElementById("openAddModal");
+const closeModalBtn = document.getElementById("closeAddModal");
+const cancelModalBtn = document.getElementById("cancelAddModal");
+
+function openAddModal() {
+    addModal.classList.add("active");
+    document.body.classList.add("modal-open");
+}
+
+function closeAddModal() {
+    addModal.classList.remove("active");
+    document.body.classList.remove("modal-open");
+}
+
+openModalBtn.addEventListener("click", openAddModal);
+
+closeModalBtn.addEventListener("click", closeAddModal);
+
+cancelModalBtn.addEventListener("click", closeAddModal);
+
+addModal.addEventListener("click", function(event) {
+    if(event.target === addModal) {
+        closeAddModal();
+    }
+});
+
+document.addEventListener("keydown", function(event) {
+    if(event.key === "Escape") {
+        closeAddModal();
+    }
+});
+
+const addBookForm = document.getElementById("addBookForm");
+
+addBookForm.addEventListener("submit", function(event) {
+
+    const total = Number(document.getElementById("totalCopies").value);
+    const available = Number(document.getElementById("availableCopies").value);
+
+    if(available > total) {
+        event.preventDefault();
+        alert("Available copies cannot be greater than total copies.");
+    }
+
+});
+
+
+<!-- ---------------------------------------------------------------------------------------------------------------------------------------------------- -->
+
+
+
+const updateModal = document.getElementById("updateBookModal");
+
+if(updateModal) {
+
+    const closeUpdateBtn = document.getElementById("closeUpdateModal");
+    const cancelUpdateBtn = document.getElementById("cancelUpdateModal");
+
+    function closeUpdateModal() {
+        updateModal.classList.remove("active");
+        document.body.classList.remove("modal-open");
+    }
+
+    closeUpdateBtn.addEventListener("click", closeUpdateModal);
+
+    cancelUpdateBtn.addEventListener("click", closeUpdateModal);
+
+    updateModal.addEventListener("click", function(event) {
+        if(event.target === updateModal) {
+            closeUpdateModal();
+        }
+    });
+
+    document.addEventListener("keydown", function(event) {
+        if(event.key === "Escape") {
+            closeUpdateModal();
+        }
+    });
+
+    const updateForm = document.getElementById("updateBookForm");
+
+    updateForm.addEventListener("submit", function(event) {
+
+        const total = Number(document.getElementById("updateTotalCopies").value);
+        const available = Number(document.getElementById("updateAvailableCopies").value);
+
+        if(available > total) {
+            event.preventDefault();
+            alert("Available copies cannot be greater than total copies.");
+        }
+
+    });
+
+    updateModal.classList.add("active");
+    document.body.classList.add("modal-open");
+}
+
 
 </script>
 
