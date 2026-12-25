@@ -31,6 +31,7 @@ public class UpdateBook extends HttpServlet{
 			
 			if(bd.updateBook(b)) {
 				resp.sendRedirect("bookmanage");
+				BookSession.invalidate();
 			}else {
 				RequestDispatcher rd = req.getRequestDispatcher("update.jsp");
 				req.setAttribute("fail", "Failed to Update");
