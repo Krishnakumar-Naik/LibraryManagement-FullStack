@@ -31,8 +31,8 @@
 <label>Password:</label><br>
 <input type="password" name="pass" placeholder="Enter Password"> <br>
 <input type="submit" value="Login" id="btn"><br>
-<a href="signup.jsp" id="navigation-text" style="position: relative; top: 12px;left: 9px;font-size: 13px;">Don't have account?</a><br>
-<a href="forgotpassword.jsp" style="position: relative; left: 162px; top: -8px;font-size: 13px;">Forgot password?</a>
+<a href="signup.jsp" id="navigation-text" >Don't have account?</a><br>
+<a href="forgotpassword.jsp">Forgot password?</a>
 
 </form>
 </fieldset>

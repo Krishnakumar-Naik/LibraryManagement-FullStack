@@ -1,36 +1,401 @@
+
 @charset "UTF-8";
-.container{
-	width: 350px;
-    height: 370px;
-    padding-top: 30px;
-    position: relative;
-    left: 500px;
-    top: 94px;
-    padding-left: 64px;
-    font-size: 17px;
-}
-#btn{
-	height: 24px;
-    width: 90px;
-    background-color: blue;
-    color: white;
-    border-radius: 5px;
-    position: relative;
-    top: 17px;
-    left: 99px;
-    font-family: cursive;
-	
-}
-input{
-	width:253px;
-	margin:2px;
-	margin-bottom: 7px;
-}
-fieldset{
-	    padding: 26px;
-    border-width: 5px;
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-#navigation-text{
-	position: relative; top: 12px;left: 90px;font-size: 13px;
+/* Page background */
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 35px 15px;
+
+    background:
+        radial-gradient(circle at 20% 20%, #fff2d5, transparent 40%),
+        linear-gradient(135deg, #d7c29b, #f1e4c9, #cbb58b);
+
+    font-family: Georgia, serif;
 }
+
+/* Book container */
+.container {
+    width: min(92vw, 440px);
+    height: auto;
+    padding: 0;
+    position: relative;
+    left: auto;
+    top: auto;
+    font-size: 17px;
+}
+
+
+/* Hardcover - compact laptop design */
+fieldset {
+    width: 100%;
+    height: min(86vh, 680px);
+    min-height: 0;
+
+    position: relative;
+    padding: 235px 55px 35px;
+
+    border: 2px solid #c3a65e;
+    border-radius: 5px;
+
+        background: linear-gradient( 90deg, rgba(0, 0, 0, 0.32) 0px, rgba(0, 0, 0, 0.12) 13px, transparent 35px ), linear-gradient( 135deg, #232e4b, #102e25 45%, #18263c 75%, #0b241d );
+
+    box-shadow:
+        7px 0 0 #d9c9a7,
+        11px 0 0 #a99773,
+        17px 17px 0 #b7a17a,
+        23px 25px 35px rgba(0, 0, 0, 0.4);
+
+    outline: 1px solid rgba(211, 177, 105, 0.65);
+    outline-offset: -13px;
+
+    color: #f5e5bc;
+}
+
+/* Responsive */
+@media screen and (max-width: 600px) {
+
+    body {
+        padding: 20px 12px;
+    }
+
+    .container {
+        width: min(94vw, 400px);
+    }
+
+    fieldset {
+        height: min(88vh, 650px);
+        padding: 225px 45px 30px;
+    }
+
+    fieldset::before {
+        font-size: clamp(27px, 8vw, 36px);
+        letter-spacing: 3px;
+    }
+
+    fieldset::after {
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+
+    legend {
+        font-size: 20px;
+    }
+
+    label {
+        font-size: 15px;
+    }
+
+    input:not([type="submit"]) {
+        height: 39px;
+        font-size: 14px;
+    }
+
+    #btn {
+        height: 43px;
+        width: 150px;
+        font-size: 16px;
+    }
+}
+
+
+/* Decorative inner border */
+fieldset {
+    outline: 1px solid rgba(211, 177, 105, 0.65);
+    outline-offset: -13px;
+}
+
+/* Book title */
+fieldset::before {
+    content: "THE LIBRARY";
+
+    position: absolute;
+    top: 51px;
+    left: 0;
+    width: 100%;
+
+    text-align: center;
+
+    font-family: Georgia, serif;
+    font-size: 39px;
+    letter-spacing: 5px;
+    font-weight: bold;
+
+    color: #e4c47e;
+    text-shadow: 2px 3px 4px #000;
+}
+
+/* Book subtitle and ornament */
+fieldset::after {
+    content: "✦  A WORLD OF KNOWLEDGE  ✦";
+
+    position: absolute;
+    top: 118px;
+    left: 0;
+    width: 100%;
+
+    text-align: center;
+    font-size: 12px;
+    letter-spacing: 2px;
+
+    color: #d6b66e;
+}
+
+/* Login / Signup heading */
+legend {
+    display: block;
+    position: absolute;
+
+    top: 153px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 75%;
+    text-align: center;
+
+    color: #f0d69b;
+    font-size: 23px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+
+    padding-bottom: 12px;
+    border-bottom: 1px solid #b89a5d;
+}
+
+/* Form */
+form {
+    width: 100%;
+    position: relative;
+    z-index: 2;
+}
+
+/* Labels */
+label {
+    display: inline-block;
+    margin-top: 13px;
+    margin-bottom: 5px;
+
+    color: #ead8ad;
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* Input fields */
+input:not([type="submit"]) {
+    display: block;
+    width: 100%;
+    height: 43px;
+
+    margin: 0 0 12px;
+    padding: 8px 13px;
+
+    border: 1px solid #c7a967;
+    border-radius: 5px;
+
+    background: rgba(245, 235, 211, 0.94);
+
+    color: #263b2e;
+    font-family: Georgia, serif;
+    font-size: 15px;
+
+    outline: none;
+    transition: 0.3s ease;
+}
+
+/* Input focus */
+input:not([type="submit"]):focus {
+    border-color: #f2d38c;
+    box-shadow: 0 0 9px rgba(231, 190, 103, 0.55);
+    background: #fff8e9;
+}
+
+/* Submit button */
+#btn {
+    display: block;
+    width: 170px;
+    height: 47px;
+
+    margin: 27px auto 12px;
+
+    position: static;
+
+    border: 1px solid #e2c47d;
+    border-radius: 4px;
+
+    background: linear-gradient(135deg, #d9bb76, #b8954f);
+
+    color: #172d22;
+
+    font-family: Georgia, serif;
+    font-size: 18px;
+    font-weight: bold;
+    letter-spacing: 2px;
+
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+#btn:hover {
+    background: #f0d99e;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    transform: translateY(-2px);
+}
+
+/* Navigation links */
+form a {
+    display: inline-block;
+
+    position: static !important;
+
+    margin-top: 12px;
+
+    color: #e5c989;
+    font-size: 13px !important;
+
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+form a:hover {
+    color: #fff1c9;
+    text-decoration: underline;
+}
+
+/* Center signup / login navigation */
+form a[href="signup.jsp"],
+form a[href="login.jsp"] {
+    display: block;
+    text-align: center;
+    margin: -17px auto;
+}
+
+/* Forgot password */
+form a[href="forgotpassword.jsp"] {
+    float: right;
+    margin-top: -123px;
+}
+
+/* Responsive */
+@media screen and (max-width: 600px) {
+
+    body {
+        padding: 25px 12px;
+    }
+
+    .container {
+        width: min(94vw, 400px);
+    }
+
+    fieldset {
+        min-height: 660px;
+        padding: 235px 45px 45px;
+    }
+
+    fieldset::before {
+        font-size: clamp(27px, 8vw, 36px);
+        letter-spacing: 3px;
+    }
+
+    fieldset::after {
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+
+    legend {
+        font-size: 20px;
+    }
+
+    label {
+        font-size: 15px;
+    }
+
+    input:not([type="submit"]) {
+        height: 39px;
+        font-size: 14px;
+    }
+
+    #btn {
+        height: 43px;
+        width: 150px;
+        font-size: 16px;
+    }
+}
+
+/* Small mobile screens */
+@media screen and (max-width: 350px) {
+
+    fieldset {
+        padding-left: 35px;
+        padding-right: 35px;
+    }
+}
+
+
+/* =================================
+   SIGNUP BOOK - EXTRA SPACE
+================================= */
+
+/* Detect signup page using confirm password field */
+.container:has(input[name="confirm"]) fieldset {
+
+    height: min(90vh, 740px);
+    min-height: 0;
+    padding: 176px 55px 25px;
+}
+
+/* Signup form spacing */
+.container:has(input[name="confirm"]) label {
+    margin-top: 7px;
+    margin-bottom: 4px;
+}
+
+.container:has(input[name="confirm"]) input:not([type="submit"]) {
+    height: 38px;
+    margin-bottom: 1px;
+}
+
+/* Signup button */
+.container:has(input[name="confirm"]) #btn {
+    margin-top: 2px;
+    margin-bottom: 5px;
+}
+
+/* Signup navigation */
+.container:has(input[name="confirm"]) form a {
+        margin-top: -13px;
+}
+
+/* Mobile signup */
+@media screen and (max-width: 600px) {
+
+    .container:has(input[name="confirm"]) fieldset {
+        height: min(94svh, 720px);
+        padding: 185px 45px 20px;
+    }
+
+    .container:has(input[name="confirm"]) input:not([type="submit"]) {
+        height: 35px;
+        margin-bottom: 5px;
+    }
+
+    .container:has(input[name="confirm"]) label {
+        margin-top: 5px;
+        font-size: 14px;
+    }
+
+    .container:has(input[name="confirm"]) #btn {
+        margin-top: 12px;
+    }
+}
+
