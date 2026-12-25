@@ -34,7 +34,7 @@
 <label>Confirm Password:</label><br>
 <input type="password" name="confirm" placeholder="Confirm Password"> <br>
 <input type="submit" value="Signup" id="btn"><br>
-<a href="login.jsp" id="navigation-text" style="position: relative; top: 12px;left: 90px;font-size: 13px;">Already have account?</a>
+<a href="login.jsp" id="navigation-text">Already have account?</a>
 </form>
 </fieldset>
 </div>
