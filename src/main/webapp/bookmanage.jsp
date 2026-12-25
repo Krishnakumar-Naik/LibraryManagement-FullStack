@@ -10,6 +10,9 @@
 <title>Insert title here</title>
 </head>
 <body>
+<%if(request.getAttribute("success")!=null){ %>
+<%=request.getAttribute("success") %>
+<%} %>
 <%if(request.getAttribute("fail")!=null){ %>
 <%=request.getAttribute("fail") %>
 <%} %>
@@ -19,8 +22,7 @@
 <%} %>
 <nav>
 <a href="">View book</a>
-<a href="">Add book</a>
-<a href="">Update Book</a>
+<a href="addbook.jsp">Add book</a>
 </nav>
 
 <div id="search">
