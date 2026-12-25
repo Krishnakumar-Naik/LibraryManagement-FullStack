@@ -21,6 +21,7 @@ public interface BookDao {
 	
 	int getTotalBookCount();
 	int getTotalAvailableCopies();
+	int getTotalCopies();
 	
 	Map<String,Integer> getCategories();
 }

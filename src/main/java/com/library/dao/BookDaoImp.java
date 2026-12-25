@@ -350,4 +350,22 @@ public class BookDaoImp implements BookDao {
 		return list;
 	}
 
+	@Override
+	public int getTotalCopies() {
+		String query = "SELECT SUM(TOTAL_COPIES) AS TOTAL_COUNT FROM BOOK";
+		PreparedStatement ps = null;
+		ResultSet rs = null;
+		int count = 0;
+		try {
+			ps = con.prepareStatement(query);
+			rs = ps.executeQuery();
+			while(rs.next()) {
+				count = rs.getInt("total_count");
+			}
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+		return count;
+	}
+
 }
