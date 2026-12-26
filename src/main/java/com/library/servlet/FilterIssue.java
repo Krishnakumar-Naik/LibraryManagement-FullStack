@@ -1,3 +1,4 @@
+
 package com.library.servlet;
 
 import java.io.IOException;
@@ -15,27 +16,43 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
 @WebServlet("/filter")
-public class FilterIssue extends HttpServlet{
-	@Override
-	protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-		String status = req.getParameter("selection");
-		IssueDao id = new IssueDaoImp();
-		List<Issue> i = null;
-		if(status.equalsIgnoreCase("all")) {
-			i = id.getIssues();
-		}else {
-			i = id.getIssueByFilter(status);
-		}
-		
-		if(i!=null) {
-			RequestDispatcher rd = req.getRequestDispatcher("issuemanage.jsp");
-			req.setAttribute("list", i);
-			rd.forward(req, resp);
-			
-		}else {
-			RequestDispatcher rd = req.getRequestDispatcher("issuemanage.jsp");
-			req.setAttribute("fail", "Issue not found");
-			rd.forward(req, resp);
-		}
-	}
+public class FilterIssue extends HttpServlet {
+
+    @Override
+    protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+        showFilteredIssues(req, resp);
+    }
+
+    @Override
+    protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+        showFilteredIssues(req, resp);
+    }
+
+    private void showFilteredIssues(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+
+        String status = req.getParameter("selection");
+
+        if(status == null || status.isEmpty()) {
+            status = "All";
+        }
+
+        IssueDao id = new IssueDaoImp();
+        List<Issue> issues;
+
+        if(status.equalsIgnoreCase("All")) {
+            issues = id.getIssues();
+        } else {
+            issues = id.getIssueByFilter(status);
+        }
+
+        req.setAttribute("list", issues);
+        req.setAttribute("selectedFilter", status);
+
+        if(issues == null) {
+            req.setAttribute("fail", "Unable to load issue records");
+        }
+
+        RequestDispatcher rd = req.getRequestDispatcher("/issuemanage.jsp");
+        rd.forward(req, resp);
+    }
 }

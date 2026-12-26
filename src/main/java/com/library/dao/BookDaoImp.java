@@ -297,24 +297,26 @@ public class BookDaoImp implements BookDao {
 
 	@Override
 	public Map<String, Integer> getCategories() {
-		String query="SELECT CATEGORY FROM BOOK";
-		PreparedStatement ps=null;
-		Map<String,Integer> hm=new HashMap<>();;
-		ResultSet rs=null;
-		
-		try {
-			ps=con.prepareStatement(query);
-			rs=ps.executeQuery();
-			while(rs.next()) {
-				
-				hm.put(rs.getNString("category"), hm.getOrDefault(rs.getString("category"), 0)+1);
-			}
-		} catch (SQLException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
-		
-		return hm;
+
+	    String query = "SELECT LOWER(CATEGORY) AS category, COUNT(*) AS total FROM BOOK GROUP BY LOWER(CATEGORY)";
+
+	    PreparedStatement ps = null;
+	    ResultSet rs = null;
+	    Map<String, Integer> hm = new HashMap<>();
+
+	    try {
+	        ps = con.prepareStatement(query);
+	        rs = ps.executeQuery();
+
+	        while (rs.next()) {
+	            hm.put(rs.getString("category"), rs.getInt("total"));
+	        }
+
+	    } catch (SQLException e) {
+	        e.printStackTrace();
+	    }
+
+	    return hm;
 	}
 
 	@Override

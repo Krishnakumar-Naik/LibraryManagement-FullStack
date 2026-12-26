@@ -62,7 +62,7 @@ document.querySelectorAll('.notification').forEach(function(notification) {
 <% if(request.getAttribute("fail")!=null){ %>
 <%=request.getAttribute("fail") %>
 <% } %> --%>
-<form action="forgot" method="post">
+<form action="forgot" method="post" style="margin-top:30px;">
 <label>Email:</label><br>
 <input type="email" name="mail" placeholder="Enter Email"><br>
 <label>Password:</label><br>
