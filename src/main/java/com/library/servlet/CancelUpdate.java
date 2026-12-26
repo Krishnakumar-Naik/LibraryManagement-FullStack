@@ -13,12 +13,29 @@ import jakarta.servlet.http.HttpSession;
 public class CancelUpdate extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        HttpSession BookSession=req.getSession(false);
+        HttpSession session=req.getSession(false);
 
-        if(BookSession!=null) {
-            BookSession.removeAttribute("Book");
+
+        String type = req.getParameter("type");
+
+        if (session != null) {
+
+            if ("member".equals(type)) {
+                session.removeAttribute("member");
+                resp.sendRedirect("membermanage");
+
+            } else {
+                session.removeAttribute("Book");
+                resp.sendRedirect("bookmanage");
+            }
+
+        } else {
+
+            if ("member".equals(type)) {
+                resp.sendRedirect("membermanage");
+            } else {
+                resp.sendRedirect("bookmanage");
+            }
         }
-
-        resp.sendRedirect("bookmanage");
     }
 }

@@ -5,7 +5,9 @@
 <head>
 <meta charset="UTF-8">
 <title>Forgot password</title>
-<link rel="stylesheet" type="text/css" href="style.css">
+<link rel="stylesheet" type="text/css" href="css/style.css">
+<link rel="stylesheet" type="text/css" href="css/notify.css">
+
 </head>
 
 
@@ -13,21 +15,56 @@
 
 <div class="container">
 
+<div class="notification-container">
+
+    <% if(request.getAttribute("success") != null) { %>
+        <div class="notification success">
+            <span class="notification-message">
+                <%=request.getAttribute("success")%>
+            </span>
+            <button class="notification-close" onclick="this.parentElement.remove()">&times;</button>
+        </div>
+    <% } %>
+
+    <% if(request.getAttribute("fail") != null) { %>
+        <div class="notification fail">
+            <span class="notification-message">
+                <%=request.getAttribute("fail")%>
+            </span>
+            <button class="notification-close" onclick="this.parentElement.remove()">&times;</button>
+        </div>
+    <% } %>
+
+</div>
+
+<script>
+document.querySelectorAll('.notification').forEach(function(notification) {
+    setTimeout(function() {
+        notification.classList.add('hide');
+
+        setTimeout(function() {
+            notification.remove();
+        }, 400);
+
+    }, 4000);
+});
+</script>
+
+
+
 <fieldset>
 <legend>Forgot-Password</legend>
 <br>
-<% if(request.getAttribute("success")!=null){ %>
+<%-- <% if(request.getAttribute("success")!=null){ %>
 <%=request.getAttribute("success") %>
 <% } %>
 
 <% if(request.getAttribute("fail")!=null){ %>
 <%=request.getAttribute("fail") %>
-<% } %>
+<% } %> --%>
 <form action="forgot" method="post">
-<label>Phone:</label><br>
-<input type="tel" name="phone" placeholder="Enter Phone"> <br>
 <label>Email:</label><br>
-<input type="email" name="email" placeholder="Enter Email"><br>
+<input type="email" name="mail" placeholder="Enter Email"><br>
 <label>Password:</label><br>
 <input type="password" name="password" placeholder="Enter new Password"> <br>
 <label>Confirm Password:</label><br>

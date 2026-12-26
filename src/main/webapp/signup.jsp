@@ -5,23 +5,62 @@
 <head>
 <meta charset="UTF-8">
 <title>Insert title here</title>
-<link rel="stylesheet" type="text/css" href="style.css">
+<link rel="stylesheet" type="text/css" href="css/style.css">
+<link rel="stylesheet" type="text/css" href="css/notify.css">
 </head>
 
 
 <body>
 
+<div class="notification-container">
+
+    <% if(request.getAttribute("success") != null) { %>
+        <div class="notification success">
+            <span class="notification-message">
+                <%=request.getAttribute("success")%>
+            </span>
+            <button class="notification-close" onclick="this.parentElement.remove()">&times;</button>
+        </div>
+    <% } %>
+
+    <% if(request.getAttribute("password") != null) { %>
+        <div class="notification fail">
+            <span class="notification-message">
+                <%=request.getAttribute("password")%>
+            </span>
+            <button class="notification-close" onclick="this.parentElement.remove()">&times;</button>
+        </div>
+    <% } %>
+
+</div>
+
+<script>
+document.querySelectorAll('.notification').forEach(function(notification) {
+    setTimeout(function() {
+        notification.classList.add('hide');
+
+        setTimeout(function() {
+            notification.remove();
+        }, 400);
+
+    }, 4000);
+});
+</script>
+
+
+
+
 <div class="container">
 
 <fieldset>
 <legend>Sign-in</legend>
-<% if(request.getAttribute("fail")!=null){ %>
+<%-- <% if(request.getAttribute("fail")!=null){ %>
 <%=request.getAttribute("fail") %>
 <%} %>
 
 <% if(request.getAttribute("password")!=null){ %>
 <%=request.getAttribute("password") %>
-<%} %>
+<%} %> --%>
 <br>
 
 <form action="signup" method="post">

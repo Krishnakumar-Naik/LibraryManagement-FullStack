@@ -56,5 +56,49 @@ public class AdminDaoImp implements AdminDao{
 		}
 		return a;
 	}
+	@Override
+	public Admin getAdmin(String email) {
+		PreparedStatement ps = null;
+		Admin a = null;
+		ResultSet rs = null;
+		String query = "SELECT * FROM ADMIN WHERE EMAIL = ?";
+		try {
+			ps = con.prepareStatement(query);
+			ps.setString(1, email);
+			
+			rs = ps.executeQuery();
+			
+			while(rs.next()) {
+				a = new Admin();
+				a.setName(rs.getString("name"));
+				a.setEmail(rs.getString("email"));
+				a.setPassword(rs.getString("password"));
+			}
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+		return a;
+	}
+	@Override
+	public Boolean updateAdmin(Admin a) {
+		String query="UPDATE ADMIN SET PASSWORD=? WHERE EMAIL=?";
+		PreparedStatement ps=null;
+		int res=0;
+		
+		try {
+			ps=con.prepareStatement(query);
+			ps.setString(1, a.getPassword());
+			ps.setString(2, a.getEmail());
+			
+			res=ps.executeUpdate();
+		} catch (SQLException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		
+		return res>0;
+		
+	}
+	
 	
 }

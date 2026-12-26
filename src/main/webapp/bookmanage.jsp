@@ -23,6 +23,7 @@
 <title>Manage Books | Royal Library</title>
 
 <link rel="stylesheet" href="css/managebooks.css">
+<link rel="stylesheet" type="text/css" href="css/notify.css">
 
 </head>
 
@@ -51,8 +52,45 @@
     </div>
 
     </div>
+    
+    
+<div class="notification-container">
 
     <% if(request.getAttribute("success") != null) { %>
+        <div class="notification success">
+            <span class="notification-message">
+                <%=request.getAttribute("success")%>
+            </span>
+            <button class="notification-close" onclick="this.parentElement.remove()">&times;</button>
+        </div>
+    <% } %>
+
+    <% if(request.getAttribute("fail") != null) { %>
+        <div class="notification fail">
+            <span class="notification-message">
+                <%=request.getAttribute("fail")%>
+            </span>
+            <button class="notification-close" onclick="this.parentElement.remove()">&times;</button>
+        </div>
+    <% } %>
+
+</div>
+
+<script>
+document.querySelectorAll('.notification').forEach(function(notification) {
+    setTimeout(function() {
+        notification.classList.add('hide');
+
+        setTimeout(function() {
+            notification.remove();
+        }, 400);
+
+    }, 4000);
+});
+</script>
+    
+
+    <%-- <% if(request.getAttribute("success") != null) { %>
 
         <div class="message success">
             <%= request.getAttribute("success") %>
@@ -66,7 +104,7 @@
             <%= request.getAttribute("fail") %>
         </div>
 
-    <% } %>
+    <% } %> --%>
 
     <div class="catalogue">
 
@@ -353,11 +391,34 @@ Book updateBook = (Book) session.getAttribute("Book");
 
         </div>
 
-        <% if(request.getAttribute("Fail") != null) { %>
-            <div class="message fail">
-                <%= request.getAttribute("Fail") %>
-            </div>
-        <% } %>
+        
+<div class="notification-container">
+
+
+    <% if(request.getAttribute("fail") != null) { %>
+        <div class="notification fail">
+            <span class="notification-message">
+                <%=request.getAttribute("fail")%>
+            </span>
+            <button class="notification-close" onclick="this.parentElement.remove()">&times;</button>
+        </div>
+    <% } %>
+
+</div>
+
+<script>
+document.querySelectorAll('.notification').forEach(function(notification) {
+    setTimeout(function() {
+        notification.classList.add('hide');
+
+        setTimeout(function() {
+            notification.remove();
+        }, 400);
+
+    }, 4000);
+});
+</script>
+
 
         <form action="updatebook" method="post" id="updateBookForm">
 

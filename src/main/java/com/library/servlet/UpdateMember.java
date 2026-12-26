@@ -24,11 +24,11 @@ public class UpdateMember extends HttpServlet{
 		m = md.getMemberById(id);
 		if(m!=null) {
 			HttpSession memberSession = req.getSession(true);
-			RequestDispatcher rd = req.getRequestDispatcher("updatemember.jsp");
+			RequestDispatcher rd = req.getRequestDispatcher("membermanage");
 			memberSession.setAttribute("member", m);
 			rd.forward(req, resp);
 		}else {
-			RequestDispatcher rd = req.getRequestDispatcher("updatemember.jsp");
+			RequestDispatcher rd = req.getRequestDispatcher("membermanage");
 			req.setAttribute("fail", "Failed to Update");
 			rd.forward(req, resp);
 		}
@@ -46,15 +46,15 @@ public class UpdateMember extends HttpServlet{
 			m.setAddress(req.getParameter("address"));
 			
 			if(md.updateMember(m)) {
+				memberSession.removeAttribute("member");
 				resp.sendRedirect("membermanage");
-				memberSession.invalidate();
 			}else {
-				RequestDispatcher rd = req.getRequestDispatcher("updatemember.jsp");
+				RequestDispatcher rd = req.getRequestDispatcher("membermanage");
 				req.setAttribute("fail", "Failed to Update");
 				rd.forward(req, resp);
 			}
 		}else {
-			RequestDispatcher rd = req.getRequestDispatcher("updatemember.jsp");
+			RequestDispatcher rd = req.getRequestDispatcher("membermanage");
 			req.setAttribute("fail", "Member not found");
 			rd.forward(req, resp);
 		}

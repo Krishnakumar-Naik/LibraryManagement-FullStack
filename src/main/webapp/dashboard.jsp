@@ -16,9 +16,39 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Library Dashboard</title>
-    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+<link rel="stylesheet" type="text/css" href="css/notify.css">
 </head>
 <body>
+
+<div class="notification-container">
+
+    <% if(request.getAttribute("success") != null) { %>
+        <div class="notification success">
+            <span class="notification-message">
+                <%=request.getAttribute("success")%>
+            </span>
+            <button class="notification-close" onclick="this.parentElement.remove()">&times;</button>
+        </div>
+    <% } %>
+
+
+</div>
+
+<script>
+document.querySelectorAll('.notification').forEach(function(notification) {
+    setTimeout(function() {
+        notification.classList.add('hide');
+
+        setTimeout(function() {
+            notification.remove();
+        }, 400);
+
+    }, 4000);
+});
+</script>
+
+
 
 
     <%Book b = new Book(); %>
@@ -27,9 +57,9 @@
     <%IssueDao id = new IssueDaoImp(); %>
     <%Admin a = null; %>
 
-    <%if(request.getAttribute("success")!=null){ %>
+    <%-- <%if(request.getAttribute("success")!=null){ %>
         <%=request.getAttribute("success") %>
-    <%} %>
+    <%} %> --%>
 
     <%if(session.getAttribute("admin")!=null){
         a = (Admin)session.getAttribute("admin");
