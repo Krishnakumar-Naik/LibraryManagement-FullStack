@@ -15,5 +15,6 @@ public interface IssueDao {
 	int getTotalReturnCount();
 	int getCurrentlyIssueCount();
 	int getTotalDueCount();
+	List<Issue> getIssueByFilter(String status);
 
 }

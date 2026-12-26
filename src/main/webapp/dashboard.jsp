@@ -20,7 +20,7 @@
 <link rel="stylesheet" type="text/css" href="css/notify.css">
 </head>
 <body>
-
+<%session.removeAttribute("map"); %>
 <div class="notification-container">
 
     <% if(request.getAttribute("success") != null) { %>

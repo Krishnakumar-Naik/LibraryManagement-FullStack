@@ -231,6 +231,37 @@ public class IssueDaoImp implements IssueDao{
 		return count;
 	}
 
+	@Override
+	public List<Issue> getIssueByFilter(String status) {
+		String query="SELECT * FROM ISSUE WHERE STATUS=?";
+		PreparedStatement ps=null;
+		ResultSet rs=null;
+		Issue i=null;
+		List<Issue> list = new ArrayList();
+		try {
+			ps=con.prepareStatement(query);
+			ps.setString(1, status);
+			rs=ps.executeQuery();
+			
+			while(rs.next()) {
+				i=new Issue();
+				i.setIssueId(rs.getInt("issue_id"));
+				i.setBookId(rs.getInt("book_id"));
+				i.setMemberId(rs.getInt("member_id"));
+				i.setIssueDate(rs.getString("issue_date"));
+				i.setDueDate(rs.getString("due_date"));
+				i.setReturnDate(rs.getString("return_date"));
+				i.setStatus(rs.getString("status"));
+				list.add(i);
+			}
+		} catch (SQLException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		
+		return list;
+	}
+
 
 
 }
