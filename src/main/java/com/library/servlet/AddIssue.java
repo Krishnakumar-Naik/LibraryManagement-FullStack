@@ -22,7 +22,7 @@ public class AddIssue extends HttpServlet{
 		if(id.issueBook(bid, mid)) {
 			resp.sendRedirect("issuemanage");
 		}else {
-			RequestDispatcher rd = req.getRequestDispatcher("addissue.jsp");
+			RequestDispatcher rd = req.getRequestDispatcher("issuemanage.jsp");
 			req.setAttribute("fail", "Failed to Issue Book");
 			rd.forward(req, resp);
 		}

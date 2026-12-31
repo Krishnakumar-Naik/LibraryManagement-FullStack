@@ -32,7 +32,7 @@ public class AddBook extends HttpServlet{
 			resp.sendRedirect("bookmanage");
 			req.setAttribute("success", "Book Added Successfully ...");
 		}else {
-			RequestDispatcher rd = req.getRequestDispatcher("addbook.jsp");
+			RequestDispatcher rd = req.getRequestDispatcher("bookmanage.jsp");
 			req.setAttribute("fail", "Failed to add the book ...");
 		}
 	}

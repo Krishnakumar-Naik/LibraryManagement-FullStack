@@ -22,15 +22,22 @@ public class AddMember extends HttpServlet{
 		
 		m.setName(req.getParameter("name"));
 		m.setEmail(req.getParameter("email"));
-		m.setPhone(Long.parseLong(req.getParameter("phone")));
-		m.setAddress(req.getParameter("address"));
-		
-		if(md.insertMember(m)) {
-			resp.sendRedirect("membermanage");
+		if(req.getParameter("phone").length()==10) {
+			m.setPhone(Long.parseLong(req.getParameter("phone")));
+			m.setAddress(req.getParameter("address"));
+			
+			if(md.insertMember(m)) {
+				resp.sendRedirect("membermanage");
+			}else {
+				RequestDispatcher rd = req.getRequestDispatcher("membermanage.jsp");
+				req.setAttribute("fail", "Failed to add the member ...");
+				rd.forward(req, resp);
+			}
 		}else {
-			RequestDispatcher rd = req.getRequestDispatcher("addbook.jsp");
-			req.setAttribute("fail", "Failed to add the member ...");
+			RequestDispatcher rd = req.getRequestDispatcher("membermanage.jsp");
+			req.setAttribute("fail", "Invalid Phone Number");
 			rd.forward(req, resp);
 		}
+		
 	}
 }

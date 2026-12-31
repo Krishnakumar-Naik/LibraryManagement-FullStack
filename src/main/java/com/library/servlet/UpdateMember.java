@@ -42,17 +42,24 @@ public class UpdateMember extends HttpServlet{
 			Member m = (Member)memberSession.getAttribute("member");
 			m.setName(req.getParameter("name"));
 			m.setEmail(req.getParameter("email"));
-			m.setPhone(Long.parseLong(req.getParameter("phone")));
-			m.setAddress(req.getParameter("address"));
-			
-			if(md.updateMember(m)) {
-				memberSession.removeAttribute("member");
-				resp.sendRedirect("membermanage");
+			if(req.getParameter("phone").length()==10) {
+				m.setPhone(Long.parseLong(req.getParameter("phone")));
+				m.setAddress(req.getParameter("address"));
+				
+				if(md.updateMember(m)) {
+					memberSession.removeAttribute("member");
+					resp.sendRedirect("membermanage");
+				}else {
+					RequestDispatcher rd = req.getRequestDispatcher("membermanage");
+					req.setAttribute("fail", "Failed to Update");
+					rd.forward(req, resp);
+				}
 			}else {
 				RequestDispatcher rd = req.getRequestDispatcher("membermanage");
-				req.setAttribute("fail", "Failed to Update");
+				req.setAttribute("fail", "Invalid Phone");
 				rd.forward(req, resp);
 			}
+			
 		}else {
 			RequestDispatcher rd = req.getRequestDispatcher("membermanage");
 			req.setAttribute("fail", "Member not found");
