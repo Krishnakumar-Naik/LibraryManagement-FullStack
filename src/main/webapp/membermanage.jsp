@@ -137,7 +137,7 @@ Member selectedMember = (Member)session.getAttribute("member");
 
             <div class="form-group">
                 <label>Phone</label>
-                <input type="tel" name="phone" placeholder="Enter Phone Number">
+                <input type="tel" name="phone" placeholder="Enter Phone Number" minlength="10" maxlength="10" pattern="[0-9]{10}">
             </div>
 
             <div class="form-group">
@@ -186,7 +186,7 @@ Member selectedMember = (Member)session.getAttribute("member");
 
             <div class="form-group">
                 <label>Phone</label>
-                <input type="tel" name="phone" value="<%=selectedMember.getPhone()%>">
+                <input type="tel" name="phone" value="<%=selectedMember.getPhone()%>" minlength="10" maxlength="10" pattern="[0-9]{10}">
             </div>
 
             <div class="form-group">
